@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,166 +7,227 @@
   <meta name="description" content="CS Student, Rust enthusiast, and aspiring Software Engineer building AI, Machine Learning, and RAG systems." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container nav-inner">
-      <a href="#top" class="brand">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span>CARL.AGBADA</span>
+  <div class="wallpaper" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <canvas id="ambient-canvas"></canvas>
+  </div>
+
+  <header class="menubar" role="banner">
+    <div class="menubar-left">
+      <a href="#top" class="apple-mark" aria-label="Home">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2L14.8 8.5L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.5L12 2Z"/>
+        </svg>
+        <span class="app-name">Carl Agbada</span>
       </a>
-      <nav aria-label="Primary navigation" class="nav-links">
-        <a href="#projects">Projects</a>
+      <nav aria-label="Menu bar navigation" class="menu-nav">
+        <a href="#overview">Overview</a>
+        <a href="#projects">Finder</a>
         <a href="#terminal">Terminal</a>
-        <a href="#stack">Stack</a>
-        <a href="https://github.com/carldarionagbada-debug" target="_blank" rel="noopener noreferrer" class="btn-outline">GitHub</a>
+        <a href="#stack">System</a>
       </nav>
+    </div>
+    <div class="menubar-right">
+      <button type="button" id="theme-toggle" class="menubar-btn" aria-label="Toggle macOS Light and Dark mode">
+        <svg id="theme-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <span id="theme-label">Dark</span>
+      </button>
+      <span class="menubar-pill"><span class="live-dot" aria-hidden="true"></span>Available</span>
+      <time id="menubar-clock" class="menubar-clock" aria-label="Current time"></time>
     </div>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <canvas id="neural-canvas" aria-hidden="true"></canvas>
-      <div class="container hero-content">
-        <div class="hero-status">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          <span>LIPA CITY, BATANGAS, PH // OPEN TO COLLABORATE</span>
+  <main id="top" class="desktop">
+    <section id="overview" class="mac-window reveal">
+      <div class="window-chrome">
+        <div class="traffic-lights" aria-hidden="true">
+          <span class="tl tl-red"></span>
+          <span class="tl tl-yellow"></span>
+          <span class="tl tl-green"></span>
         </div>
-        <h1>Carl Darion Agbada</h1>
-        <p class="hero-lead">
-          CS Student &amp; Aspiring Software Engineer building fast retrieval engines in <strong>Rust</strong>,
-          neural networks &amp; ML benchmarks in <strong>Python</strong>, and typed AI interfaces in <strong>TypeScript</strong>.
-        </p>
-        <div class="hero-actions">
-          <a href="#projects" class="btn-primary">Explore Projects</a>
-          <a href="#terminal" class="btn-secondary">Launch Terminal</a>
-          <a href="mailto:carldarionagbada@gmail.com" class="btn-secondary">Email Me</a>
+        <div class="window-title">About Carl.app — Portfolio Overview</div>
+        <div class="window-meta">macOS Workspace</div>
+      </div>
+
+      <div class="window-body hero-grid">
+        <div class="hero-copy">
+          <h1>Carl Darion Agbada</h1>
+          <p class="hero-subtitle">CS Student · Rust &amp; AI/ML Developer · Aspiring Software Engineer</p>
+          <p class="hero-desc">
+            Building zero-dependency retrieval engines in <strong>Rust</strong>, neural network architectures and
+            evaluation benchmarks in <strong>Python</strong>, and responsive AI web interfaces in <strong>TypeScript</strong>
+            from Lipa City, Batangas, Philippines.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="mac-btn mac-btn-primary">Open Projects</a>
+            <a href="#terminal" class="mac-btn mac-btn-secondary">Open Terminal</a>
+            <a href="https://github.com/carldarionagbada-debug" target="_blank" rel="noopener noreferrer" class="mac-btn mac-btn-secondary">GitHub Profile</a>
+            <a href="mailto:carldarionagbada@gmail.com" class="mac-btn mac-btn-secondary">Contact</a>
+          </div>
+        </div>
+
+        <aside class="system-card" aria-label="Developer profile summary">
+          <div class="spec-row">
+            <span class="spec-key">Primary Focus</span>
+            <span class="spec-val">AI, Machine Learning &amp; RAG</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Favorite Language</span>
+            <span class="spec-val accent-text">Rust</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Core Stack</span>
+            <span class="spec-val">Rust · Python · TypeScript</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Repositories</span>
+            <span class="spec-val">6 Featured · CI Passing</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Location</span>
+            <span class="spec-val">Lipa City, Batangas, PH</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="spotlight-bar reveal" aria-label="Core technologies">
+      <span class="spotlight-pill spotlight-pill-accent">Rust</span>
+      <span class="spotlight-pill">Python</span>
+      <span class="spotlight-pill">TypeScript</span>
+      <span class="spotlight-pill">PyTorch</span>
+      <span class="spotlight-pill">TensorFlow</span>
+      <span class="spotlight-pill">scikit-learn</span>
+      <span class="spotlight-pill">RAG Engines</span>
+      <span class="spotlight-pill">React 19</span>
+      <span class="spotlight-pill">Vite</span>
+      <span class="spotlight-pill">Docker</span>
+      <span class="spotlight-pill">Git</span>
+    </section>
+
+    <section id="projects" class="mac-window reveal">
+      <div class="window-chrome">
+        <div class="traffic-lights" aria-hidden="true">
+          <span class="tl tl-red"></span>
+          <span class="tl tl-yellow"></span>
+          <span class="tl tl-green"></span>
+        </div>
+        <h2 class="window-title">Finder — Featured AI &amp; Systems Projects</h2>
+        <div class="segmented" role="tablist" aria-label="Filter projects by language">
+          <button type="button" class="seg-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="seg-btn" data-filter="Rust" role="tab" aria-selected="false">Rust</button>
+          <button type="button" class="seg-btn" data-filter="Python" role="tab" aria-selected="false">Python</button>
+          <button type="button" class="seg-btn" data-filter="TypeScript" role="tab" aria-selected="false">TypeScript</button>
+        </div>
+      </div>
+
+      <div class="window-body">
+        <div id="project-grid" class="finder-grid">
+          <article class="finder-item" data-lang="Rust">
+            <div class="finder-top">
+              <span class="lang-pill"><span class="dot dot-rust"></span>Rust</span>
+              <span class="badge-ci">CI Passing</span>
+            </div>
+            <h3><a href="https://github.com/carldarionagbada-debug/rust-rag" target="_blank" rel="noopener noreferrer">rust-rag</a></h3>
+            <p>Zero-dependency Rust TF-IDF vector retrieval engine with cosine similarity ranking and unit tests for grounded RAG pipelines.</p>
+            <div class="finder-bottom">
+              <code>cargo test &amp;&amp; cargo run</code>
+              <a href="https://github.com/carldarionagbada-debug/rust-rag" target="_blank" rel="noopener noreferrer">Open &rarr;</a>
+            </div>
+          </article>
+
+          <article class="finder-item" data-lang="Python">
+            <div class="finder-top">
+              <span class="lang-pill"><span class="dot dot-py"></span>Python</span>
+              <span class="badge-ci">CI Passing</span>
+            </div>
+            <h3><a href="https://github.com/carldarionagbada-debug/ml-bench" target="_blank" rel="noopener noreferrer">ml-bench</a></h3>
+            <p>Pure-Python machine learning classification and 5-fold cross-validation benchmark comparing k-NN, Naive Bayes, and Logistic Regression.</p>
+            <div class="finder-bottom">
+              <code>python -m ml_bench.benchmark</code>
+              <a href="https://github.com/carldarionagbada-debug/ml-bench" target="_blank" rel="noopener noreferrer">Open &rarr;</a>
+            </div>
+          </article>
+
+          <article class="finder-item" data-lang="Python">
+            <div class="finder-top">
+              <span class="lang-pill"><span class="dot dot-py"></span>Python</span>
+              <span class="badge-ci">CI Passing</span>
+            </div>
+            <h3><a href="https://github.com/carldarionagbada-debug/arch" target="_blank" rel="noopener noreferrer">arch</a></h3>
+            <p>From-scratch neural network architectures and backpropagation experiments, including a pure-Python MLP XOR convergence demo.</p>
+            <div class="finder-bottom">
+              <code>python -m arch.mlp</code>
+              <a href="https://github.com/carldarionagbada-debug/arch" target="_blank" rel="noopener noreferrer">Open &rarr;</a>
+            </div>
+          </article>
+
+          <article class="finder-item" data-lang="Python">
+            <div class="finder-top">
+              <span class="lang-pill"><span class="dot dot-py"></span>Python</span>
+              <span class="badge-ci">CI Passing</span>
+            </div>
+            <h3><a href="https://github.com/carldarionagbada-debug/termal" target="_blank" rel="noopener noreferrer">termal</a></h3>
+            <p>Terminal-based ML experiment tracker CLI for logging local model runs, listing run history, and finding best metrics.</p>
+            <div class="finder-bottom">
+              <code>python termal.py list</code>
+              <a href="https://github.com/carldarionagbada-debug/termal" target="_blank" rel="noopener noreferrer">Open &rarr;</a>
+            </div>
+          </article>
+
+          <article class="finder-item" data-lang="TypeScript">
+            <div class="finder-top">
+              <span class="lang-pill"><span class="dot dot-ts"></span>TypeScript</span>
+              <span class="badge-tag">GenAI</span>
+            </div>
+            <h3><a href="https://github.com/carldarionagbada-debug/CARL" target="_blank" rel="noopener noreferrer">CARL NEXUS</a></h3>
+            <p>AI-powered web application and intelligent assistant interface built with Google GenAI, React 19, Vite, and Tailwind CSS.</p>
+            <div class="finder-bottom">
+              <code>npm run dev</code>
+              <a href="https://github.com/carldarionagbada-debug/CARL" target="_blank" rel="noopener noreferrer">Open &rarr;</a>
+            </div>
+          </article>
+
+          <article class="finder-item" data-lang="TypeScript">
+            <div class="finder-top">
+              <span class="lang-pill"><span class="dot dot-ts"></span>TypeScript</span>
+              <span class="badge-tag">Analytics</span>
+            </div>
+            <h3><a href="https://github.com/carldarionagbada-debug/carlsda" target="_blank" rel="noopener noreferrer">carlsda</a></h3>
+            <p>Smart Data &amp; AI Analytics interface for exploring datasets and interactive machine learning workflows with Recharts.</p>
+            <div class="finder-bottom">
+              <code>npm run dev</code>
+              <a href="https://github.com/carldarionagbada-debug/carlsda" target="_blank" rel="noopener noreferrer">Open &rarr;</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="marquee-band" aria-label="Core technologies">
-      <div class="marquee-track">
-        <div class="marquee-group">
-          <span>RUST</span><span>PYTHON</span><span>TYPESCRIPT</span><span>PYTORCH</span><span>TENSORFLOW</span>
-          <span>SCIKIT-LEARN</span><span>NUMPY</span><span>PANDAS</span><span>RAG ENGINES</span><span>REACT 19</span>
-          <span>VITE</span><span>DOCKER</span><span>GIT</span><span>C++</span><span>GO</span><span>SQL</span>
+    <section id="terminal" class="mac-window reveal">
+      <div class="window-chrome">
+        <div class="traffic-lights" aria-hidden="true">
+          <span class="tl tl-red"></span>
+          <span class="tl tl-yellow"></span>
+          <span class="tl tl-green"></span>
         </div>
-        <div class="marquee-group" aria-hidden="true">
-          <span>RUST</span><span>PYTHON</span><span>TYPESCRIPT</span><span>PYTORCH</span><span>TENSORFLOW</span>
-          <span>SCIKIT-LEARN</span><span>NUMPY</span><span>PANDAS</span><span>RAG ENGINES</span><span>REACT 19</span>
-          <span>VITE</span><span>DOCKER</span><span>GIT</span><span>C++</span><span>GO</span><span>SQL</span>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects" class="section container">
-      <div class="section-head">
-        <h2>Featured Systems &amp; AI Projects</h2>
-        <div class="filter-bar" role="tablist" aria-label="Filter projects by language">
-          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All (6)</button>
-          <button class="filter-btn" data-filter="Rust" role="tab" aria-selected="false">Rust</button>
-          <button class="filter-btn" data-filter="Python" role="tab" aria-selected="false">Python</button>
-          <button class="filter-btn" data-filter="TypeScript" role="tab" aria-selected="false">TypeScript</button>
-        </div>
+        <h2 class="window-title">Terminal — zsh — carldarion@macbook-pro</h2>
+        <div class="window-meta">Interactive</div>
       </div>
 
-      <div id="project-grid" class="project-grid">
-        <article class="project-row" data-lang="Rust">
-          <div class="project-meta">
-            <span class="lang-tag">Rust</span>
-            <span class="focus-tag">AI / RAG</span>
-          </div>
-          <h3><a href="https://github.com/carldarionagbada-debug/rust-rag" target="_blank" rel="noopener noreferrer">rust-rag</a></h3>
-          <p>Zero-dependency Rust TF-IDF vector retrieval engine with cosine similarity ranking and unit tests for grounded LLM context retrieval.</p>
-          <div class="project-footer">
-            <code>cargo test &amp;&amp; cargo run</code>
-            <a href="https://github.com/carldarionagbada-debug/rust-rag" target="_blank" rel="noopener noreferrer">Source &rarr;</a>
-          </div>
-        </article>
-
-        <article class="project-row" data-lang="Python">
-          <div class="project-meta">
-            <span class="lang-tag">Python</span>
-            <span class="focus-tag">Machine Learning</span>
-          </div>
-          <h3><a href="https://github.com/carldarionagbada-debug/ml-bench" target="_blank" rel="noopener noreferrer">ml-bench</a></h3>
-          <p>Pure-Python ML classification and 5-fold cross-validation benchmark comparing k-NN, Gaussian Naive Bayes, and Logistic Regression.</p>
-          <div class="project-footer">
-            <code>python -m ml_bench.benchmark</code>
-            <a href="https://github.com/carldarionagbada-debug/ml-bench" target="_blank" rel="noopener noreferrer">Source &rarr;</a>
-          </div>
-        </article>
-
-        <article class="project-row" data-lang="Python">
-          <div class="project-meta">
-            <span class="lang-tag">Python</span>
-            <span class="focus-tag">Deep Learning</span>
-          </div>
-          <h3><a href="https://github.com/carldarionagbada-debug/arch" target="_blank" rel="noopener noreferrer">arch</a></h3>
-          <p>From-scratch neural network architectures and backpropagation experiments, including a pure-Python MLP training demo.</p>
-          <div class="project-footer">
-            <code>python -m arch.mlp</code>
-            <a href="https://github.com/carldarionagbada-debug/arch" target="_blank" rel="noopener noreferrer">Source &rarr;</a>
-          </div>
-        </article>
-
-        <article class="project-row" data-lang="Python">
-          <div class="project-meta">
-            <span class="lang-tag">Python</span>
-            <span class="focus-tag">ML Tooling</span>
-          </div>
-          <h3><a href="https://github.com/carldarionagbada-debug/termal" target="_blank" rel="noopener noreferrer">termal</a></h3>
-          <p>Terminal-based ML experiment tracker CLI for logging local model runs, listing history, and querying best metrics.</p>
-          <div class="project-footer">
-            <code>python termal.py list</code>
-            <a href="https://github.com/carldarionagbada-debug/termal" target="_blank" rel="noopener noreferrer">Source &rarr;</a>
-          </div>
-        </article>
-
-        <article class="project-row" data-lang="TypeScript">
-          <div class="project-meta">
-            <span class="lang-tag">TypeScript</span>
-            <span class="focus-tag">Applied AI</span>
-          </div>
-          <h3><a href="https://github.com/carldarionagbada-debug/CARL" target="_blank" rel="noopener noreferrer">CARL NEXUS</a></h3>
-          <p>AI-powered web application and intelligent assistant interface built with Google GenAI, React 19, Vite, and Tailwind CSS.</p>
-          <div class="project-footer">
-            <code>npm run dev</code>
-            <a href="https://github.com/carldarionagbada-debug/CARL" target="_blank" rel="noopener noreferrer">Source &rarr;</a>
-          </div>
-        </article>
-
-        <article class="project-row" data-lang="TypeScript">
-          <div class="project-meta">
-            <span class="lang-tag">TypeScript</span>
-            <span class="focus-tag">Data &amp; ML UI</span>
-          </div>
-          <h3><a href="https://github.com/carldarionagbada-debug/carlsda" target="_blank" rel="noopener noreferrer">carlsda</a></h3>
-          <p>Smart Data &amp; AI Analytics interface for exploring datasets and interactive machine learning workflows with Recharts.</p>
-          <div class="project-footer">
-            <code>npm run dev</code>
-            <a href="https://github.com/carldarionagbada-debug/carlsda" target="_blank" rel="noopener noreferrer">Source &rarr;</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="terminal" class="section container">
-      <h2>Interactive Rust &amp; AI Terminal</h2>
-      <div class="terminal-window">
-        <div class="terminal-bar">
-          <div class="term-dots" aria-hidden="true">
-            <span></span><span></span><span></span>
-          </div>
-          <span class="term-title">carldarion@rust-ai:~/workspace</span>
-        </div>
-        <div id="term-output" class="term-output" aria-live="polite">
-          <div class="term-line"><span class="prompt">$</span> welcome --type "help" or click a command below</div>
-        </div>
-        <div class="term-chips">
+      <div class="terminal-shell">
+        <div id="term-output" class="term-output" aria-live="polite"></div>
+        <div class="term-chips" aria-label="Quick terminal commands">
+          <button type="button" class="chip" data-cmd="neofetch">neofetch</button>
           <button type="button" class="chip" data-cmd="whoami">whoami</button>
           <button type="button" class="chip" data-cmd="cargo test">cargo test</button>
           <button type="button" class="chip" data-cmd="bench">bench</button>
@@ -174,42 +235,112 @@
           <button type="button" class="chip" data-cmd="projects">projects</button>
           <button type="button" class="chip" data-cmd="clear">clear</button>
         </div>
-        <form id="term-form" class="term-input-row">
-          <label for="term-input" class="prompt">$ </label>
-          <input id="term-input" type="text" autocomplete="off" spellcheck="false" placeholder="Type a command (help, whoami, cargo test, bench, skills)..." />
-          <button type="submit" class="btn-run">Run</button>
+        <form id="term-form" class="term-form">
+          <label for="term-input" class="prompt">carldarion@mac ~ %</label>
+          <input id="term-input" type="text" autocomplete="off" spellcheck="false" placeholder="Enter a command (help, neofetch, cargo test, bench)..." />
+          <button type="submit" class="mac-btn mac-btn-small">Run</button>
         </form>
       </div>
     </section>
 
-    <section id="stack" class="section container">
-      <h2>Engineering Stack</h2>
-      <div class="stack-columns">
-        <div class="stack-group">
-          <h3>Systems &amp; Core Languages</h3>
-          <p>Rust (Favorite), Python, TypeScript, JavaScript, C++, C, Go, SQL, Bash</p>
+    <section id="stack" class="mac-window reveal">
+      <div class="window-chrome">
+        <div class="traffic-lights" aria-hidden="true">
+          <span class="tl tl-red"></span>
+          <span class="tl tl-yellow"></span>
+          <span class="tl tl-green"></span>
         </div>
-        <div class="stack-group">
-          <h3>AI &amp; Machine Learning</h3>
-          <p>PyTorch, TensorFlow, scikit-learn, NumPy, Pandas, Jupyter, TF-IDF / Vector Search, RAG Pipelines</p>
+        <h2 class="window-title">System Settings — Engineering Stack</h2>
+        <div class="window-meta">20 Tools</div>
+      </div>
+
+      <div class="window-body settings-list">
+        <div class="settings-row">
+          <div class="settings-label">
+            <h3>Systems &amp; Core Languages</h3>
+            <p>Memory-safe systems programming and scripting</p>
+          </div>
+          <div class="settings-tags">
+            <span class="tag tag-accent">Rust (Favorite)</span>
+            <span class="tag">Python</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">C++</span>
+            <span class="tag">C</span>
+            <span class="tag">Go</span>
+            <span class="tag">SQL</span>
+            <span class="tag">Bash</span>
+          </div>
         </div>
-        <div class="stack-group">
-          <h3>Web &amp; Infrastructure</h3>
-          <p>React 19, Vite, Tailwind CSS, Express, Google GenAI, Docker, Git, GitHub Actions CI</p>
+
+        <div class="settings-row">
+          <div class="settings-label">
+            <h3>AI &amp; Machine Learning</h3>
+            <p>Model architecture, retrieval pipelines, and evaluation</p>
+          </div>
+          <div class="settings-tags">
+            <span class="tag">PyTorch</span>
+            <span class="tag">TensorFlow</span>
+            <span class="tag">scikit-learn</span>
+            <span class="tag">NumPy</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">Jupyter</span>
+            <span class="tag">TF-IDF / RAG</span>
+          </div>
+        </div>
+
+        <div class="settings-row">
+          <div class="settings-label">
+            <h3>Web &amp; Developer Tooling</h3>
+            <p>Interactive interfaces, containers, and CI automation</p>
+          </div>
+          <div class="settings-tags">
+            <span class="tag">React 19</span>
+            <span class="tag">Vite</span>
+            <span class="tag">Tailwind CSS</span>
+            <span class="tag">Express</span>
+            <span class="tag">Google GenAI</span>
+            <span class="tag">Docker</span>
+            <span class="tag">GitHub Actions</span>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>Carl Darion Agbada // Rust, AI &amp; Machine Learning</span>
-      <div class="footer-links">
-        <a href="https://github.com/carldarionagbada-debug" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="mailto:carldarionagbada@gmail.com">carldarionagbada@gmail.com</a>
-      </div>
-    </div>
-  </footer>
+  <nav class="dock" aria-label="macOS Dock navigation">
+    <a href="#overview" class="dock-item" data-label="Overview" aria-label="Overview">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/>
+      </svg>
+    </a>
+    <a href="#projects" class="dock-item" data-label="Finder" aria-label="Projects">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+      </svg>
+    </a>
+    <a href="#terminal" class="dock-item" data-label="Terminal" aria-label="Terminal">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>
+      </svg>
+    </a>
+    <a href="#stack" class="dock-item" data-label="Settings" aria-label="Engineering Stack">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+    </a>
+    <span class="dock-sep" aria-hidden="true"></span>
+    <a href="https://github.com/carldarionagbada-debug" target="_blank" rel="noopener noreferrer" class="dock-item" data-label="GitHub" aria-label="GitHub">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+      </svg>
+    </a>
+    <a href="mailto:carldarionagbada@gmail.com" class="dock-item" data-label="Mail" aria-label="Email">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+      </svg>
+    </a>
+  </nav>
 
   <script src="app.js"></script>
 </body>

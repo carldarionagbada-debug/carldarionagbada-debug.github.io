@@ -1,38 +1,83 @@
 (() => {
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // 1. Mouse-reactive Neural Network Canvas
-  const canvas = document.getElementById("neural-canvas");
+  // 1. Live macOS Menu Bar Clock
+  const clockEl = document.getElementById("menubar-clock");
+  function updateClock() {
+    if (!clockEl) return;
+    const now = new Date();
+    clockEl.textContent = now.toLocaleTimeString([], {
+      weekday: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  }
+  updateClock();
+  setInterval(updateClock, 15000);
+
+  // 2. macOS Light / Dark Appearance Toggle
+  const root = document.documentElement;
+  const themeBtn = document.getElementById("theme-toggle");
+  const themeLabel = document.getElementById("theme-label");
+  const savedTheme = localStorage.getItem("macos-theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    root.setAttribute("data-theme", savedTheme);
+    themeLabel.textContent = savedTheme === "light" ? "Light" : "Dark";
+  }
+
+  themeBtn.addEventListener("click", () => {
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    localStorage.setItem("macos-theme", next);
+    themeLabel.textContent = next === "light" ? "Light" : "Dark";
+  });
+
+  // 3. Scroll Reveal Animations for macOS Windows
+  const reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !prefersReduced) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+    reveals.forEach((el) => observer.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add("is-visible"));
+  }
+
+  // 4. Subtle Ambient Particle Network (macOS Blue/Green)
+  const canvas = document.getElementById("ambient-canvas");
   if (canvas && !prefersReduced) {
     const ctx = canvas.getContext("2d");
     const mouse = { x: -9999, y: -9999 };
     let nodes = [];
 
     function resize() {
-      canvas.width = canvas.offsetWidth;
-      canvas.height = canvas.offsetHeight;
-      const count = Math.min(58, Math.max(24, Math.floor((canvas.width * canvas.height) / 18000)));
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const count = Math.min(44, Math.max(18, Math.floor((canvas.width * canvas.height) / 30000)));
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        vx: (Math.random() - 0.5) * 0.55,
-        vy: (Math.random() - 0.5) * 0.55,
-        r: 1.8 + Math.random() * 1.6,
+        vx: (Math.random() - 0.5) * 0.38,
+        vy: (Math.random() - 0.5) * 0.38,
+        r: 1.5 + Math.random() * 1.4,
       }));
     }
 
-    canvas.parentElement.addEventListener("mousemove", (e) => {
-      const rect = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - rect.left;
-      mouse.y = e.clientY - rect.top;
-    });
-
-    canvas.parentElement.addEventListener("mouseleave", () => {
-      mouse.x = -9999;
-      mouse.y = -9999;
+    window.addEventListener("mousemove", (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
     });
 
     function draw() {
+      const isLight = root.getAttribute("data-theme") === "light";
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       for (let i = 0; i < nodes.length; i++) {
         const a = nodes[i];
@@ -44,8 +89,9 @@
         for (let j = i + 1; j < nodes.length; j++) {
           const b = nodes[j];
           const d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (d < 135) {
-            ctx.strokeStyle = `rgba(34, 197, 94, ${(1 - d / 135) * 0.35})`;
+          if (d < 140) {
+            const alpha = (1 - d / 140) * (isLight ? 0.2 : 0.26);
+            ctx.strokeStyle = `rgba(10, 132, 255, ${alpha})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -55,16 +101,16 @@
         }
 
         const dm = Math.hypot(a.x - mouse.x, a.y - mouse.y);
-        if (dm < 170) {
-          ctx.strokeStyle = `rgba(74, 222, 128, ${(1 - dm / 170) * 0.7})`;
-          ctx.lineWidth = 1.25;
+        if (dm < 160) {
+          ctx.strokeStyle = `rgba(48, 209, 88, ${(1 - dm / 160) * 0.5})`;
+          ctx.lineWidth = 1.1;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(mouse.x, mouse.y);
           ctx.stroke();
         }
 
-        ctx.fillStyle = dm < 170 ? "#4ade80" : "#22c55e";
+        ctx.fillStyle = dm < 160 ? "#30d158" : "#0a84ff";
         ctx.beginPath();
         ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
         ctx.fill();
@@ -77,34 +123,52 @@
     draw();
   }
 
-  // 2. Project Filter Controls
-  const buttons = document.querySelectorAll(".filter-btn");
-  const rows = document.querySelectorAll(".project-row");
-  buttons.forEach((btn) => {
+  // 5. Finder Segmented Control Filter
+  const segBtns = document.querySelectorAll(".seg-btn");
+  const items = document.querySelectorAll(".finder-item");
+  segBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      const lang = btn.dataset.filter;
-      buttons.forEach((b) => {
+      const filter = btn.dataset.filter;
+      segBtns.forEach((b) => {
         b.classList.toggle("active", b === btn);
         b.setAttribute("aria-selected", String(b === btn));
       });
-      rows.forEach((row) => {
-        row.classList.toggle("hidden", lang !== "all" && row.dataset.lang !== lang);
+      items.forEach((item) => {
+        item.classList.toggle("hidden", filter !== "all" && item.dataset.lang !== filter);
       });
     });
   });
 
-  // 3. Interactive Rust & AI Terminal
+  // 6. Interactive macOS Terminal
   const output = document.getElementById("term-output");
   const form = document.getElementById("term-form");
   const input = document.getElementById("term-input");
 
   const responses = {
-    help: "Available commands: whoami, projects, skills, cargo test, bench, clear",
-    whoami: "Carl Darion Agbada — CS Student | Rust & AI/ML Enthusiast | Lipa City, Batangas, PH",
-    projects: "rust-rag (Rust) | ml-bench (Python) | arch (Python) | termal (Python) | CARL (TS) | carlsda (TS)",
-    skills: "Favorite: Rust | AI/ML: Python, PyTorch, TensorFlow, scikit-learn, NumPy, Pandas | Web: TypeScript, React 19, Vite",
-    "cargo test": "running 1 test\ntest retriever::tests::ranks_relevant_document_first ... ok\ntest result: ok. 1 passed; 0 failed",
-    bench: "MODEL              ACC     PREC    REC     F1\nKNN (k=5)          0.9800  0.9898  0.9700  0.9798\nGaussianNB         0.9800  0.9898  0.9700  0.9798\nLogisticRegression 0.9800  0.9898  0.9700  0.9798",
+    help: "Commands: neofetch, whoami, cargo test, bench, skills, projects, clear",
+    whoami: "Carl Darion Agbada — CS Student | Rust & AI/ML Developer | Lipa City, Batangas, PH",
+    neofetch:
+      "carldarion@macbook-pro\n" +
+      "----------------------\n" +
+      "Role:       CS Student & Aspiring SWE\n" +
+      "Favorite:   Rust (Systems & RAG)\n" +
+      "AI/ML:      Python, PyTorch, TensorFlow, scikit-learn\n" +
+      "Web:        TypeScript, React 19, Vite, Google GenAI\n" +
+      "CI Status:  4/4 GitHub Actions Passing",
+    projects:
+      "rust-rag (Rust)   — Zero-dependency TF-IDF RAG retrieval engine\n" +
+      "ml-bench (Python) — Classification & 5-fold CV benchmark\n" +
+      "arch (Python)     — Neural network architectures & MLP\n" +
+      "termal (Python)   — Local ML experiment tracker CLI\n" +
+      "CARL (TS)         — CARL NEXUS AI assistant app\n" +
+      "carlsda (TS)      — Smart Data & AI Analytics UI",
+    skills: "Rust | Python | TypeScript | PyTorch | TensorFlow | scikit-learn | NumPy | Pandas | React 19 | Docker | Git",
+    "cargo test": "running 1 test\ntest retriever::tests::ranks_relevant_document_first ... ok\ntest result: ok. 1 passed; 0 failed; finished in 0.00s",
+    bench:
+      "MODEL               ACC      PREC     REC      F1\n" +
+      "KNN (k=5)           0.9800   0.9898   0.9700   0.9798\n" +
+      "GaussianNB          0.9800   0.9898   0.9700   0.9798\n" +
+      "LogisticRegression  0.9800   0.9898   0.9700   0.9798",
   };
 
   function runCommand(raw) {
@@ -116,11 +180,13 @@
     }
     const line = document.createElement("div");
     line.className = "term-line";
-    const reply = responses[cmd] || `command not found: ${cmd}. Try 'help'.`;
-    line.innerHTML = `<span class="prompt">$</span> ${cmd}\n${reply}`;
+    const reply = responses[cmd] || `zsh: command not found: ${cmd}. Try 'help'.`;
+    line.innerHTML = `<span class="prompt">carldarion@mac ~ %</span> ${cmd}\n${reply}`;
     output.appendChild(line);
     output.scrollTop = output.scrollHeight;
   }
+
+  runCommand("neofetch");
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
